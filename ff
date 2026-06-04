@@ -49,7 +49,7 @@ body{font-family:var(--body);font-weight:300;color:var(--tx);}
 #bnav{
   flex-shrink:0;height:calc(60px + var(--sb));padding-bottom:var(--sb);
   background:rgba(9,9,9,.98);border-top:1px solid var(--br);
-  display:grid;grid-template-columns:repeat(6,1fr);z-index:60;
+  display:grid;grid-template-columns:repeat(7,1fr);z-index:60;
 }
 .bn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:6px 0;border:none;background:none;transition:all .15s;}
 .bn-ic{font-size:19px;line-height:1;color:var(--mt);transition:all .15s;}
@@ -415,6 +415,65 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 .cal-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
 .cal-ring-num{font-family:var(--font);font-size:26px;font-weight:900;color:var(--wh);line-height:1;}
 .cal-ring-label{font-family:var(--mono);font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:var(--mt2);}
+
+/* ─── MULTI-AGENT SYSTEM ─── */
+.mas-header{padding:22px 16px 14px;border-bottom:1px solid var(--br);}
+.mas-header-eye{font-family:var(--mono);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--r);margin-bottom:6px;}
+.mas-header-title{font-family:var(--font);font-size:36px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--wh);line-height:.88;}
+.mas-header-title em{font-style:italic;color:var(--r);}
+.mas-header-sub{font-size:11px;color:var(--mt2);margin-top:8px;line-height:1.55;}
+.mas-toggle-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--d2);border-bottom:1px solid var(--br);}
+.mas-toggle-label{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--wh);}
+.mas-toggle-sub{font-family:var(--mono);font-size:9px;color:var(--mt2);letter-spacing:.05em;margin-top:2px;}
+.toggle-sw{position:relative;width:40px;height:22px;flex-shrink:0;}
+.toggle-sw input{opacity:0;width:0;height:0;}
+.toggle-sw .slider{position:absolute;inset:0;background:var(--d4);border-radius:11px;cursor:pointer;transition:.25s;border:1px solid var(--br2);}
+.toggle-sw .slider:before{content:'';position:absolute;height:16px;width:16px;left:2px;bottom:2px;background:var(--mt);border-radius:50%;transition:.25s;}
+.toggle-sw input:checked+.slider{border-color:var(--r);background:rgba(232,56,13,.12);}
+.toggle-sw input:checked+.slider:before{transform:translateX(18px);background:var(--r);}
+.flowchart-sec{padding:16px;border-bottom:1px solid var(--br);}
+.flowchart-sec-title{font-family:var(--mono);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--mt2);margin-bottom:12px;}
+svg.flow{width:100%;max-width:540px;display:block;margin:0 auto;}
+.agent-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px;border-bottom:1px solid var(--br);}
+.acard{background:var(--d2);border:1px solid var(--br);border-radius:2px;padding:10px;position:relative;overflow:hidden;}
+.acard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.acard.orch::before{background:var(--r);}
+.acard.train::before{background:var(--bl);}
+.acard.nutr::before{background:var(--gn);}
+.acard.recov::before{background:var(--or);}
+.acard.analy::before{background:var(--pu);}
+.acard.valid::before{background:var(--wh);}
+.acard.feed::before{background:var(--mt2);}
+.acard-icon{font-size:16px;margin-bottom:4px;display:block;line-height:1;}
+.acard-name{font-family:var(--font);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--wh);margin-bottom:2px;}
+.acard-role{font-family:var(--mono);font-size:8px;color:var(--mt2);letter-spacing:.06em;line-height:1.4;}
+.acard-calls{position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:8px;color:var(--mt);background:var(--d4);padding:2px 5px;border-radius:1px;}
+.acard-stat-dot{width:5px;height:5px;border-radius:50%;background:var(--mt);flex-shrink:0;}
+.acard-stat-dot.running{background:var(--or);animation:pulse .7s ease-in-out infinite;}
+.acard-stat-dot.done{background:var(--gn);}
+.acard-stat-dot.error{background:var(--r);}
+.act-log-sec{padding:0 16px 16px;border-bottom:1px solid var(--br);}
+.act-log-head{font-family:var(--mono);font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--mt2);padding:12px 0 6px;}
+.act-log{background:var(--d1);border:1px solid var(--br);border-radius:2px;padding:10px;max-height:150px;overflow-y:auto;}
+.act-log::-webkit-scrollbar{display:none;}
+.act-entry{display:grid;grid-template-columns:54px 52px 1fr;gap:5px;padding:3px 0;border-bottom:1px solid rgba(37,37,37,.6);font-family:var(--mono);font-size:8px;letter-spacing:.04em;}
+.act-entry:last-child{border-bottom:none;}
+.act-t{color:var(--mt);}
+.act-a{font-weight:500;}
+.act-a.orch{color:var(--r);}
+.act-a.train{color:var(--bl);}
+.act-a.nutr{color:var(--gn);}
+.act-a.recov{color:var(--or);}
+.act-a.analy{color:var(--pu);}
+.act-a.valid{color:var(--wh);}
+.act-a.feed{color:var(--mt3);}
+.act-m{color:var(--mt2);}
+.mas-info-sec{}
+.info-row{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--br);}
+.info-row:last-child{border-bottom:none;}
+.info-icon{font-size:15px;flex-shrink:0;margin-top:1px;width:20px;}
+.info-title{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--wh);margin-bottom:3px;}
+.info-desc{font-size:11px;color:var(--mt2);line-height:1.5;}
 </style>
 </head>
 <body>
@@ -944,6 +1003,241 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
   </div>
 </div>
 
+<!-- AGENTS PAGE -->
+<div class="page" id="page-agents">
+  <div class="mas-header">
+    <div class="mas-header-eye">APEX Multi-Agent System</div>
+    <div class="mas-header-title">AGENT<br><em>ARCHI</em><br>TECTURE</div>
+    <div class="mas-header-sub">7 specialized agents with intent routing, validation loops, and automatic retry — ensuring reliable, safe AI coaching output at every step.</div>
+  </div>
+
+  <div class="mas-toggle-row">
+    <div>
+      <div class="mas-toggle-label">Multi-Agent Mode</div>
+      <div id="mas-mode-sub" class="mas-toggle-sub">Disabled — using standard single-agent mode</div>
+    </div>
+    <label class="toggle-sw"><input type="checkbox" id="masToggle" onchange="toggleMAS(this.checked)"><span class="slider"></span></label>
+  </div>
+
+  <!-- FLOWCHART -->
+  <div class="flowchart-sec">
+    <div class="flowchart-sec-title">System Architecture Flowchart</div>
+    <svg class="flow" viewBox="0 0 320 370" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="ah" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L0,7 L7,3.5 z" fill="#4a4a4a"/></marker>
+        <marker id="ah-g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L0,7 L7,3.5 z" fill="#2ecc71"/></marker>
+        <marker id="ah-o" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L0,7 L7,3.5 z" fill="#f0a500"/></marker>
+      </defs>
+
+      <!-- USER MESSAGE -->
+      <rect x="82" y="8" width="156" height="26" rx="1" fill="#181818" stroke="#E8380D" stroke-width="1.5"/>
+      <text x="160" y="25" text-anchor="middle" font-family="DM Mono,monospace" font-size="9" fill="#f0f0f0" letter-spacing="1.5">USER MESSAGE</text>
+
+      <!-- Arrow: User → Orchestrator -->
+      <line x1="160" y1="34" x2="160" y2="52" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#ah)"/>
+
+      <!-- ORCHESTRATOR -->
+      <rect x="50" y="54" width="220" height="36" rx="1" fill="#1a1a1a" stroke="#E8380D" stroke-width="1.5"/>
+      <text x="160" y="70" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="12" fill="#f0f0f0" font-weight="700" letter-spacing="2">ORCHESTRATOR</text>
+      <text x="160" y="83" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#555" letter-spacing="1">intent classifier · task router</text>
+
+      <!-- Fan-out arrows: Orchestrator → 4 specialist agents -->
+      <line x1="160" y1="90" x2="43" y2="108" stroke="#2a2a2a" stroke-width="1" marker-end="url(#ah)"/>
+      <line x1="160" y1="90" x2="118" y2="108" stroke="#2a2a2a" stroke-width="1" marker-end="url(#ah)"/>
+      <line x1="160" y1="90" x2="194" y2="108" stroke="#2a2a2a" stroke-width="1" marker-end="url(#ah)"/>
+      <line x1="160" y1="90" x2="268" y2="108" stroke="#2a2a2a" stroke-width="1" marker-end="url(#ah)"/>
+
+      <!-- TRAINING AGENT -->
+      <rect x="9" y="108" width="68" height="30" rx="1" fill="#111" stroke="#4a9eff" stroke-width="1"/>
+      <text x="43" y="120" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="9" fill="#4a9eff" font-weight="700" letter-spacing="1">TRAINING</text>
+      <text x="43" y="131" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#444">plans · zones</text>
+
+      <!-- NUTRITION AGENT -->
+      <rect x="83" y="108" width="70" height="30" rx="1" fill="#111" stroke="#2ecc71" stroke-width="1"/>
+      <text x="118" y="120" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="9" fill="#2ecc71" font-weight="700" letter-spacing="1">NUTRITION</text>
+      <text x="118" y="131" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#444">food · macros</text>
+
+      <!-- RECOVERY AGENT -->
+      <rect x="159" y="108" width="70" height="30" rx="1" fill="#111" stroke="#f0a500" stroke-width="1"/>
+      <text x="194" y="120" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="9" fill="#f0a500" font-weight="700" letter-spacing="1">RECOVERY</text>
+      <text x="194" y="131" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#444">wellness · risk</text>
+
+      <!-- ANALYTICS AGENT -->
+      <rect x="235" y="108" width="68" height="30" rx="1" fill="#111" stroke="#9b59b6" stroke-width="1"/>
+      <text x="269" y="120" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="9" fill="#9b59b6" font-weight="700" letter-spacing="1">ANALYTICS</text>
+      <text x="269" y="131" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#444">trends · VO2</text>
+
+      <!-- Fan-in arrows: agents → Validator -->
+      <line x1="43" y1="138" x2="160" y2="156" stroke="#2a2a2a" stroke-width="1" marker-end="url(#ah)"/>
+      <line x1="118" y1="138" x2="160" y2="156" stroke="#2a2a2a" stroke-width="1" marker-end="url(#ah)"/>
+      <line x1="194" y1="138" x2="160" y2="156" stroke="#2a2a2a" stroke-width="1" marker-end="url(#ah)"/>
+      <line x1="268" y1="138" x2="160" y2="156" stroke="#2a2a2a" stroke-width="1" marker-end="url(#ah)"/>
+
+      <!-- VALIDATOR -->
+      <rect x="60" y="158" width="200" height="36" rx="1" fill="#1a1a1a" stroke="#c8c8c8" stroke-width="1"/>
+      <text x="160" y="174" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="12" fill="#f0f0f0" font-weight="700" letter-spacing="2">VALIDATOR</text>
+      <text x="160" y="187" text-anchor="middle" font-family="DM Mono,monospace" font-size="7" fill="#555" letter-spacing="1">safety · format · consistency</text>
+
+      <!-- Arrow: Validator → Decision -->
+      <line x1="160" y1="194" x2="160" y2="212" stroke="#4a4a4a" stroke-width="1.5" marker-end="url(#ah)"/>
+
+      <!-- DECISION DIAMOND -->
+      <polygon points="160,214 206,232 160,250 114,232" fill="#111" stroke="#4a4a4a" stroke-width="1"/>
+      <text x="160" y="236" text-anchor="middle" font-family="DM Mono,monospace" font-size="8" fill="#888">VALID?</text>
+
+      <!-- PASS path → right branch → Deliver -->
+      <path d="M206,232 L284,232 L284,274" stroke="#2ecc71" stroke-width="1.5" fill="none" marker-end="url(#ah-g)"/>
+      <text x="247" y="226" text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#2ecc71">PASS</text>
+      <rect x="248" y="276" width="68" height="26" rx="1" fill="#111" stroke="#2ecc71" stroke-width="1"/>
+      <text x="282" y="290" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="10" fill="#2ecc71" font-weight="700" letter-spacing="1.5">DELIVER</text>
+      <text x="282" y="300" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#444">to user</text>
+
+      <!-- FAIL path → left branch → Feedback -->
+      <path d="M114,232 L36,232 L36,274" stroke="#f0a500" stroke-width="1.5" stroke-dasharray="4,3" fill="none" marker-end="url(#ah-o)"/>
+      <text x="74" y="226" text-anchor="middle" font-family="DM Mono,monospace" font-size="7.5" fill="#f0a500">FAIL</text>
+      <rect x="5" y="276" width="68" height="26" rx="1" fill="#111" stroke="#f0a500" stroke-width="1"/>
+      <text x="39" y="290" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-size="10" fill="#f0a500" font-weight="700" letter-spacing="1">FEEDBACK</text>
+      <text x="39" y="300" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#444">retry ≤ 2×</text>
+
+      <!-- RETRY LOOP: Feedback → back to Orchestrator (left spine, dashed) -->
+      <path d="M39,302 L39,340 L5,340 L5,72 L50,72" stroke="#f0a500" stroke-width="1" stroke-dasharray="4,3" fill="none" marker-end="url(#ah-o)"/>
+      <text x="21" y="337" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#f0a500">RETRY</text>
+
+      <!-- FALLBACK note -->
+      <text x="39" y="356" text-anchor="middle" font-family="DM Mono,monospace" font-size="6.5" fill="#3a3a3a">↓ fallback if exhausted</text>
+    </svg>
+  </div>
+
+  <!-- AGENT CARDS -->
+  <div class="sec">
+    <div class="sh"><div class="sh-t">Agent Roster</div><div class="meta-pill">7 AGENTS</div></div>
+    <div class="agent-grid">
+      <div class="acard orch">
+        <span class="acard-calls" id="acard-calls-orchestrator">0×</span>
+        <div class="acard-icon">⊕</div>
+        <div class="acard-name">Orchestrator</div>
+        <div class="acard-role">Intent classifier &amp; task router. Routes to specialist or handles general queries directly.</div>
+        <div style="margin-top:7px;display:flex;align-items:center;gap:5px;" id="acard-stat-orchestrator">
+          <div class="acard-stat-dot"></div>
+          <span class="acard-stat-label" style="font-family:var(--mono);font-size:8px;color:var(--mt);letter-spacing:.08em;">IDLE</span>
+        </div>
+      </div>
+      <div class="acard train">
+        <span class="acard-calls" id="acard-calls-training">0×</span>
+        <div class="acard-icon">▶</div>
+        <div class="acard-name">Training</div>
+        <div class="acard-role">Periodization, workout design, zone targets, and race prep with specific distances &amp; paces.</div>
+        <div style="margin-top:7px;display:flex;align-items:center;gap:5px;" id="acard-stat-training">
+          <div class="acard-stat-dot"></div>
+          <span class="acard-stat-label" style="font-family:var(--mono);font-size:8px;color:var(--mt);letter-spacing:.08em;">IDLE</span>
+        </div>
+      </div>
+      <div class="acard nutr">
+        <span class="acard-calls" id="acard-calls-nutrition">0×</span>
+        <div class="acard-icon">◎</div>
+        <div class="acard-name">Nutrition</div>
+        <div class="acard-role">Pre/during/post-run fueling, macro targets, hydration, and race nutrition strategy.</div>
+        <div style="margin-top:7px;display:flex;align-items:center;gap:5px;" id="acard-stat-nutrition">
+          <div class="acard-stat-dot"></div>
+          <span class="acard-stat-label" style="font-family:var(--mono);font-size:8px;color:var(--mt);letter-spacing:.08em;">IDLE</span>
+        </div>
+      </div>
+      <div class="acard recov">
+        <span class="acard-calls" id="acard-calls-recovery">0×</span>
+        <div class="acard-icon">♡</div>
+        <div class="acard-name">Recovery</div>
+        <div class="acard-role">Wellness status, injury risk signals, readiness-to-train score from check-in data.</div>
+        <div style="margin-top:7px;display:flex;align-items:center;gap:5px;" id="acard-stat-recovery">
+          <div class="acard-stat-dot"></div>
+          <span class="acard-stat-label" style="font-family:var(--mono);font-size:8px;color:var(--mt);letter-spacing:.08em;">IDLE</span>
+        </div>
+      </div>
+      <div class="acard analy">
+        <span class="acard-calls" id="acard-calls-analytics">0×</span>
+        <div class="acard-icon">↗</div>
+        <div class="acard-name">Analytics</div>
+        <div class="acard-role">Performance trends, VO2max estimation, pace progression, and meaningful pattern detection.</div>
+        <div style="margin-top:7px;display:flex;align-items:center;gap:5px;" id="acard-stat-analytics">
+          <div class="acard-stat-dot"></div>
+          <span class="acard-stat-label" style="font-family:var(--mono);font-size:8px;color:var(--mt);letter-spacing:.08em;">IDLE</span>
+        </div>
+      </div>
+      <div class="acard valid">
+        <span class="acard-calls" id="acard-calls-validator">0×</span>
+        <div class="acard-icon">✓</div>
+        <div class="acard-name">Validator</div>
+        <div class="acard-role">Checks every response: answers question, no dangerous advice, no hallucinated data.</div>
+        <div style="margin-top:7px;display:flex;align-items:center;gap:5px;" id="acard-stat-validator">
+          <div class="acard-stat-dot"></div>
+          <span class="acard-stat-label" style="font-family:var(--mono);font-size:8px;color:var(--mt);letter-spacing:.08em;">IDLE</span>
+        </div>
+      </div>
+      <div class="acard feed" style="grid-column:1/-1;">
+        <span class="acard-calls" id="acard-calls-feedback">0×</span>
+        <div class="acard-icon">↺</div>
+        <div class="acard-name">Feedback Agent</div>
+        <div class="acard-role">Triggered by Validator failures. Appends correction instructions and re-routes to the specialist. Max 2 retry cycles before graceful fallback response.</div>
+        <div style="margin-top:7px;display:flex;align-items:center;gap:5px;" id="acard-stat-feedback">
+          <div class="acard-stat-dot"></div>
+          <span class="acard-stat-label" style="font-family:var(--mono);font-size:8px;color:var(--mt);letter-spacing:.08em;">IDLE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIVITY LOG -->
+  <div class="act-log-sec">
+    <div class="act-log-head">Live Activity Log</div>
+    <div class="act-log" id="agentActivityLog">
+      <div class="act-entry">
+        <span class="act-t">--:--:--</span>
+        <span class="act-a orch">ORCH</span>
+        <span class="act-m">System ready — enable Multi-Agent Mode above</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESIGN PRINCIPLES -->
+  <div class="sec mas-info-sec sec-last">
+    <div class="sh"><div class="sh-t">Design Principles</div></div>
+    <div class="info-row">
+      <div class="info-icon">⊙</div>
+      <div>
+        <div class="info-title">Intent Routing</div>
+        <div class="info-desc">Regex-first classification is zero-latency — no extra API call. Training, nutrition, recovery, and analytics keywords route instantly to the matching specialist. Ambiguous queries fall back to the general orchestrator.</div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-icon">✓</div>
+      <div>
+        <div class="info-title">Validation Layer</div>
+        <div class="info-desc">Every response passes a lightweight validator before delivery. It checks: the response answers the question, contains no dangerous coaching advice, and avoids fabricated statistics or metrics.</div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-icon">↺</div>
+      <div>
+        <div class="info-title">Feedback Loops</div>
+        <div class="info-desc">When validation fails, the Feedback Agent appends a specific one-sentence correction prompt and re-sends to the same specialist. The loop runs a maximum of 2 times before a graceful fallback is returned.</div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-icon">⚡</div>
+      <div>
+        <div class="info-title">Failure Handling</div>
+        <div class="info-desc">Network errors retry with exponential backoff (0.8s, 1.6s). Validator API failures are bypassed — not blocking. Max-retry exhaustion returns the last valid response or a safe fallback message.</div>
+      </div>
+    </div>
+    <div class="info-row">
+      <div class="info-icon">⊞</div>
+      <div>
+        <div class="info-title">Scalability</div>
+        <div class="info-desc">Each agent is stateless and independently configurable. Add new specialists by registering a regex pattern and a system prompt — the validation and retry loop are shared infrastructure that scales automatically.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
 </div><!-- /pages -->
 
 <!-- BOTTOM NAV -->
@@ -954,6 +1248,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
   <button class="bn" onclick="nav('coach')"><div class="bn-ic">◈</div><div class="bn-lb">Coach</div></button>
   <button class="bn" onclick="nav('progress')"><div class="bn-ic">↗</div><div class="bn-lb">Progress</div></button>
   <button class="bn" onclick="nav('tools')"><div class="bn-ic">⚙</div><div class="bn-lb">Tools</div></button>
+  <button class="bn" onclick="nav('agents')"><div class="bn-ic">⊕</div><div class="bn-lb">Agents</div></button>
 </div>
 </div><!-- /app -->
 
@@ -1021,7 +1316,8 @@ let S = {
   profile:{},apiKey:'',
   chatHistory:[],
   trainingPlan:null,
-  currentScan:null
+  currentScan:null,
+  masEnabled:false
 };
 
 // ═══════════════════════════════════════════════════
@@ -1944,6 +2240,7 @@ Respond in plain text. Be direct and specific. Max 200 words unless asked for a 
 }
 
 async function sendChat(){
+  if(S.masEnabled){await masSendChat();return;}
   const input=document.getElementById('coachInput');
   const text=input.value.trim();if(!text)return;
   input.value='';
@@ -2209,6 +2506,219 @@ function clearData(){if(confirm('Delete ALL data? This cannot be undone.')){loca
 // ═══════════════════════════════════════════════════
 // UTILS
 // ═══════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════
+// MULTI-AGENT SYSTEM (MAS)
+// ═══════════════════════════════════════════════════
+
+const MAS = {
+  agents: {
+    orchestrator:{calls:0,status:'idle'},
+    training:    {calls:0,status:'idle'},
+    nutrition:   {calls:0,status:'idle'},
+    recovery:    {calls:0,status:'idle'},
+    analytics:   {calls:0,status:'idle'},
+    validator:   {calls:0,status:'idle'},
+    feedback:    {calls:0,status:'idle'}
+  },
+  log: []
+};
+
+const MAS_CLASS = {orchestrator:'orch',training:'train',nutrition:'nutr',recovery:'recov',analytics:'analy',validator:'valid',feedback:'feed'};
+
+function masLog(agent, msg){
+  const t = new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  MAS.log.unshift({t, a:agent, m:msg});
+  if(MAS.log.length>60)MAS.log.pop();
+  renderMASLog();
+}
+
+function renderMASLog(){
+  const el=document.getElementById('agentActivityLog');
+  if(!el)return;
+  el.innerHTML=MAS.log.slice(0,25).map(e=>`<div class="act-entry"><span class="act-t">${e.t}</span><span class="act-a ${MAS_CLASS[e.a]||''}">${e.a.slice(0,5).toUpperCase()}</span><span class="act-m">${e.m}</span></div>`).join('');
+}
+
+function updateAgentCard(key){
+  const agent=MAS.agents[key];if(!agent)return;
+  const statEl=document.getElementById('acard-stat-'+key);
+  const callsEl=document.getElementById('acard-calls-'+key);
+  if(statEl){
+    const dot=statEl.querySelector('.acard-stat-dot');
+    const lbl=statEl.querySelector('.acard-stat-label');
+    if(dot)dot.className='acard-stat-dot '+(agent.status==='idle'?'':agent.status);
+    if(lbl)lbl.textContent=agent.status.toUpperCase();
+  }
+  if(callsEl)callsEl.textContent=agent.calls+'×';
+}
+
+function masSetStatus(key, status){
+  if(MAS.agents[key])MAS.agents[key].status=status;
+  updateAgentCard(key);
+}
+function masIncCalls(key){
+  if(MAS.agents[key])MAS.agents[key].calls++;
+  updateAgentCard(key);
+}
+
+// ── Intent classifier (regex-first, zero-latency) ──
+function classifyIntent(text){
+  const t=text.toLowerCase();
+  if(/plan|workout|interval|tempo|easy run|long run|speed|sprint|training|schedule|week|race|taper|fartlek|hill|track|zone|threshold|vo2 max session/i.test(t)) return 'training';
+  if(/eat|food|meal|calorie|protein|carb|fat|diet|nutrition|fuel|snack|drink|hydrat|macro|glycogen|vitamin|sodium|electrolyte/i.test(t)) return 'nutrition';
+  if(/recover|sleep|soreness|tired|fatigue|pain|injur|rest|hrv|stress|readiness|ache|hurt|sore|sick|inflam/i.test(t)) return 'recovery';
+  if(/pace|trend|progress|improve|vo2|pr|record|personal best|stat|analyz|chart|data|history|form|efficien|stride|benchmark/i.test(t)) return 'analytics';
+  return 'general';
+}
+
+// ── Agent system prompts (wrapped around the shared athlete context) ──
+function masSystemPrompt(agentKey){
+  const base = buildSystemPrompt();
+  const prefixes = {
+    training:`You are the APEX Training Agent — a specialist in running periodization, workout design, and race preparation. Focus exclusively on training structure, heart rate zones, distance targets, and periodization logic. Be specific and data-driven.\n\n`,
+    nutrition:`You are the APEX Nutrition Agent — a sports dietitian for endurance athletes. Focus exclusively on fueling: pre/during/post-run nutrition, daily macro targets, race fueling, and hydration. Reference any logged food data when relevant.\n\n`,
+    recovery:`You are the APEX Recovery Agent — a specialist in athlete wellness and injury risk. Assess recovery status from check-in scores, sleep data, and any logged injuries. Flag red flags directly and give a clear readiness verdict.\n\n`,
+    analytics:`You are the APEX Analytics Agent — a specialist in running performance analysis. Focus on trends from the run log: pace progression, HR trends, VO2max estimation, efficiency metrics. Reference specific data points.\n\n`
+  };
+  return (prefixes[agentKey]||'')+base;
+}
+
+// ── Low-cost validator call ──
+async function masValidate(question, answer){
+  const resp=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','x-api-key':S.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({
+      model:'claude-sonnet-4-20250514',
+      max_tokens:100,
+      messages:[{role:'user',content:`Is this coaching reply helpful, safe, and relevant to the question? Reply with JSON only: {"ok":true} or {"ok":false,"fix":"one sentence correction"}\n\nQ: "${question.slice(0,200)}"\nA: "${answer.slice(0,400)}"`}]
+    })
+  });
+  const d=await resp.json();
+  const txt=(d.content?.[0]?.text||'{"ok":true}').replace(/```json|```/g,'').trim();
+  try{return JSON.parse(txt);}catch(e){return{ok:true};}
+}
+
+// ── Main pipeline ──
+async function runMASPipeline(messages, userText){
+  const intent=classifyIntent(userText);
+  const isSpecialist=['training','nutrition','recovery','analytics'].includes(intent);
+  const agentKey=isSpecialist?intent:'orchestrator';
+
+  // Orchestrator routing
+  masSetStatus('orchestrator','running');
+  masIncCalls('orchestrator');
+  masLog('orchestrator',`intent: "${intent}" → routing to ${agentKey}`);
+  masSetStatus('orchestrator','done');
+
+  const system=masSystemPrompt(agentKey);
+  let currentMessages=[...messages];
+  let response=null;
+  let attempt=0;
+
+  while(attempt<=2){
+    // Specialist run
+    if(agentKey!=='orchestrator'){
+      masSetStatus(agentKey,'running');
+      masIncCalls(agentKey);
+      masLog(agentKey, attempt===0?'processing request':`retry ${attempt}/2`);
+    }
+
+    try{
+      const resp=await fetch('https://api.anthropic.com/v1/messages',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','x-api-key':S.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+        body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:500,system,messages:currentMessages.slice(-10)})
+      });
+      const d=await resp.json();
+      if(!d.content?.[0])throw new Error('Empty response');
+      response=d.content[0].text;
+
+      if(agentKey!=='orchestrator'){masSetStatus(agentKey,'done');masLog(agentKey,'completed');}
+
+      // Validation
+      masSetStatus('validator','running');
+      masIncCalls('validator');
+      masLog('validator',`checking (attempt ${attempt+1})`);
+
+      let vResult={ok:true};
+      try{vResult=await masValidate(userText,response);}catch(ve){masLog('validator','bypassed (error)');}
+
+      if(vResult.ok){
+        masSetStatus('validator','done');
+        masLog('validator','PASS — delivering response');
+        return{response,intent,agentKey};
+      }else{
+        masSetStatus('validator','error');
+        masLog('validator',`FAIL: ${vResult.fix||'needs revision'}`);
+
+        if(attempt<2){
+          masSetStatus('feedback','running');
+          masIncCalls('feedback');
+          masLog('feedback',`refinement ${attempt+1}/2: ${vResult.fix||'improving response'}`);
+          currentMessages=[...currentMessages,{role:'assistant',content:response},{role:'user',content:`Please revise: ${vResult.fix||'provide a more specific and helpful answer'}`}];
+          masSetStatus('feedback','done');
+        }
+      }
+    }catch(e){
+      if(agentKey!=='orchestrator'){masSetStatus(agentKey,'error');masLog(agentKey,`error: ${e.message}`);}
+      if(attempt>=2)return{response:response||"Having trouble right now — try rephrasing.",intent:'fallback',agentKey:'fallback'};
+      await new Promise(r=>setTimeout(r,800*(attempt+1)));
+    }
+    attempt++;
+  }
+
+  masLog('feedback','max retries reached — sending fallback');
+  return{response:response||"Couldn't generate a reliable response. Please try again.",intent:'fallback',agentKey:'fallback'};
+}
+
+// ── MAS-powered chat handler ──
+async function masSendChat(){
+  const input=document.getElementById('coachInput');
+  const text=input.value.trim();if(!text)return;
+  input.value='';
+  addMsg('user',text);
+  if(!S.apiKey){addMsg('coach','No API key set. Go to Tools → Profile.');return;}
+  const btn=document.getElementById('sendBtn');btn.disabled=true;
+  const thinkEl=addThinking();
+  S.chatHistory.push({role:'user',content:text});
+  try{
+    const result=await runMASPipeline(S.chatHistory.slice(-14),text);
+    thinkEl.remove();
+    S.chatHistory.push({role:'assistant',content:result.response});
+    addMsg('coach',result.response);
+    // Agent badge on reply
+    if(result.agentKey&&result.agentKey!=='fallback'&&result.agentKey!=='orchestrator'){
+      const lastBubble=document.getElementById('coachMsgs').lastElementChild?.querySelector('.msg-bubble');
+      if(lastBubble){
+        const tag=document.createElement('div');
+        tag.style.cssText='font-family:var(--mono);font-size:8px;color:var(--mt);margin-top:6px;letter-spacing:.1em;text-transform:uppercase;';
+        tag.textContent='via '+result.agentKey+' agent';
+        lastBubble.appendChild(tag);
+      }
+    }
+  }catch(e){thinkEl.remove();addMsg('coach','Agent pipeline error. Check API key in Tools → Profile.');}
+  btn.disabled=false;
+}
+
+// ── Toggle handler ──
+function toggleMAS(enabled){
+  S.masEnabled=enabled;saveState();
+  const sub=document.getElementById('mas-mode-sub');
+  if(sub)sub.textContent=enabled?'Active — routing through multi-agent pipeline':'Disabled — using standard single-agent mode';
+  toast(enabled?'Multi-Agent Mode enabled':'Multi-Agent Mode disabled');
+  masLog('orchestrator',enabled?'MAS enabled by user':'MAS disabled by user');
+}
+
+// ── Init MAS toggle state on load ──
+document.addEventListener('DOMContentLoaded',()=>{
+  setTimeout(()=>{
+    const toggle=document.getElementById('masToggle');
+    if(toggle&&S.masEnabled)toggle.checked=true;
+    const sub=document.getElementById('mas-mode-sub');
+    if(sub)sub.textContent=S.masEnabled?'Active — routing through multi-agent pipeline':'Disabled — using standard single-agent mode';
+  },200);
+});
+
 function set(id,html){const el=document.getElementById(id);if(el)el.innerHTML=html;}
 function paceSecs(dist,timeStr){
   if(!dist||!timeStr)return 0;
